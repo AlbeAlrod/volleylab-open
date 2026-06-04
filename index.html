@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VolleyLab</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./styles.css?v=1"/>
+</head>
+<body>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="overlay h" id="pw-modal">
+  <div class="modal">
+    <h3 style="color:var(--purple)">Admin Access</h3>
+    <p style="font-size:14px;color:var(--text2);margin-bottom:20px">Enter password to manage the tournament</p>
+    <div class="err h" id="pw-err" style="color:#DC2626;font-size:13px;margin-bottom:10px">Wrong password — try again</div>
+    <input type="password" id="pw-inp" placeholder="Password" onkeydown="if(event.key==='Enter')tryLogin()"
+      style="width:100%;background:#F3F0FF;border:1.5px solid var(--border2);border-radius:var(--rs);color:var(--purple);
+      padding:12px;font-size:16px;font-family:'Barlow',sans-serif;text-align:center;letter-spacing:3px;margin-bottom:12px"/>
+    <button onclick="tryLogin()" style="width:100%;padding:13px;background:linear-gradient(135deg,var(--purple2),var(--purple));
+      color:#fff;border:none;border-radius:var(--rs);font-family:'Barlow Condensed',sans-serif;
+      font-size:18px;font-weight:800;cursor:pointer;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">Enter</button>
+    <button onclick="closeLogin()" style="width:100%;padding:11px;background:transparent;border:1px solid var(--border2);
+      border-radius:var(--rs);color:var(--purple3);font-family:'Barlow Condensed',sans-serif;font-size:15px;cursor:pointer">Cancel</button>
+  </div>
+</div>
+
+<!-- EDIT TEAM MODAL -->
+<div class="overlay h" id="edit-modal">
+  <div class="modal">
+    <h3 id="edit-modal-title">Edit Team</h3>
+    <div class="modal-row">
+      <input class="modal-input" id="edit-p1" placeholder="Player 1" onkeydown="if(event.key==='Enter')saveEdit()"/>
+      <input class="modal-input" id="edit-p2" placeholder="Player 2" onkeydown="if(event.key==='Enter')saveEdit()"/>
+    </div>
+    <div class="modal-btns">
+      <button class="mbtn mbtn-ok" onclick="saveEdit()">Save</button>
+      <button class="mbtn mbtn-cancel" onclick="closeEdit()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD CATEGORY MODAL -->
+<div class="overlay h" id="cat-modal">
+  <div class="modal">
+    <h3>Add Category</h3>
+    <span class="modal-label">Category name (e.g. "Open Women", "Masters")</span>
+    <input class="modal-input" id="cat-name-inp" placeholder="Category name"
+      style="width:100%;margin-bottom:10px" onkeydown="if(event.key==='Enter')saveNewCat()"/>
+    <div class="modal-btns">
+      <button class="mbtn mbtn-ok" onclick="saveNewCat()">Add</button>
+      <button class="mbtn mbtn-cancel" onclick="closeCatModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <a class="logo" href="#">
+    <div class="lmark"><span>VL</span></div>
+    <span class="lname" id="header-title">VOLLEY<em>LAB</em></span>
+  </a>
+  <div class="div-filter" id="div-filter"></div>
+  <button class="admin-toggle" id="abtn" onclick="adminClick()"><span id="adm-txt">Admin</span></button>
+</header>
+
+<nav>
+  <button class="tab on"         id="tab-standings"      onclick="goPage('standings')">Pools</button>
+  <button class="tab"            id="tab-schedule"       onclick="goPage('schedule')">Schedule</button>
+  <button class="tab"            id="tab-bracket"        onclick="goPage('bracket')">Knockout</button>
+  <button class="tab admin-only" id="tab-registrations"  onclick="goPage('registrations')">Registrations</button>
+  <button class="tab admin-only" id="tab-couples"        onclick="goPage('couples')">Couples</button>
+  <button class="tab admin-only" id="tab-settings"       onclick="goPage('settings')">Settings</button>
+</nav>
+
+<div id="mode-bar" class="mode-bar mode-view">
+  <span id="mode-text">View only — tap Admin to manage the tournament</span>
+</div>
+
+<main>
+
+<!-- POOLS PAGE -->
+<div class="pg on" id="page-standings">
+  <div class="page-header">
+    <h2>Pools</h2>
+    <p>Live standings — top teams advance to knockout</p>
+  </div>
+  <div id="standings-grid"></div>
+</div>
+
+<!-- SCHEDULE PAGE -->
+<div class="pg" id="page-schedule">
+  <div class="sbar" id="sbar"></div>
+  <div class="sched-search-box">
+    <input id="sched-search" class="team-search-input" placeholder="Search player or couple…" oninput="filterSchedule()" dir="auto"/>
+  </div>
+  <div class="court-filter" id="court-filter"></div>
+  <div id="schedule-content"></div>
+</div>
+
+<!-- KNOCKOUT PAGE -->
+<div class="pg" id="page-bracket">
+  <div id="bracket-container"></div>
+</div>
+
+<!-- REGISTRATIONS PAGE (admin only) -->
+<div class="pg" id="page-registrations">
+  <div class="page-header">
+    <h2>Registrations</h2>
+    <p>Approve paid registrations to add couples to the roster</p>
+  </div>
+  <div id="registrations-content"></div>
+</div>
+
+<!-- COUPLES PAGE (admin only) -->
+<div class="pg" id="page-couples">
+  <div class="page-header">
+    <h2>Couples</h2>
+    <p>Manage the roster, then draw to create random groups</p>
+  </div>
+  <div id="couples-container"></div>
+</div>
+
+<!-- SETTINGS PAGE (admin only) -->
+<div class="pg" id="page-settings">
+  <div class="page-header">
+    <h2>Settings</h2>
+    <p>Configure categories, format and timing</p>
+  </div>
+  <div id="settings-container"></div>
+</div>
+
+</main>
+
+<script type="module" src="./app.js?v=1"></script>
+</body>
+</html>

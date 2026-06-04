@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Register — VolleyLab</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./styles.css?v=1"/>
+</head>
+<body class="reg-page">
+
+<header>
+  <a class="logo" href="./index.html">
+    <div class="lmark"><span>VL</span></div>
+    <span class="lname">VOLLEY<em>LAB</em></span>
+  </a>
+</header>
+
+<div id="reg-loading" style="text-align:center;padding:60px 20px;position:relative;z-index:5;">
+  <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;color:var(--text3);">Loading tournament info…</div>
+</div>
+
+<div id="reg-closed" class="reg-hero" style="display:none;">
+  <h1>Registration <em>Closed</em></h1>
+  <p id="reg-closed-msg">Registration is not available for this tournament.</p>
+</div>
+
+<div id="reg-main" style="display:none;">
+  <div class="reg-hero">
+    <h1 id="reg-title">Tournament <em>Registration</em></h1>
+    <p id="reg-subtitle">Fill in the form below to register your team</p>
+  </div>
+
+  <div class="reg-form-wrap">
+    <div class="reg-form-card" id="reg-form-card">
+
+      <div class="reg-section-title">Team</div>
+
+      <div class="reg-row">
+        <div class="reg-field" id="f-p1">
+          <label>Player 1 *</label>
+          <input type="text" id="inp-p1" placeholder="First Last" autocomplete="off"/>
+          <div class="reg-err-msg" id="err-p1"></div>
+        </div>
+        <div class="reg-field" id="f-p2">
+          <label>Player 2 *</label>
+          <input type="text" id="inp-p2" placeholder="First Last" autocomplete="off"/>
+          <div class="reg-err-msg" id="err-p2"></div>
+        </div>
+      </div>
+
+      <div class="reg-field" id="f-cat">
+        <label>Category *</label>
+        <select id="inp-cat">
+          <option value="">— Select category —</option>
+        </select>
+        <div class="reg-err-msg" id="err-cat"></div>
+      </div>
+
+      <div class="reg-section-title">Contact</div>
+
+      <div class="reg-row">
+        <div class="reg-field" id="f-email">
+          <label>Email *</label>
+          <input type="email" id="inp-email" placeholder="you@example.com"/>
+          <div class="reg-err-msg" id="err-email"></div>
+        </div>
+        <div class="reg-field" id="f-phone">
+          <label>Phone *</label>
+          <input type="tel" id="inp-phone" placeholder="+1 555 000 0000"/>
+          <div class="reg-err-msg" id="err-phone"></div>
+        </div>
+      </div>
+
+      <div class="reg-field">
+        <label>Notes <span style="font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+        <textarea id="inp-notes" placeholder="Any additional information…"></textarea>
+      </div>
+
+      <button class="reg-submit-btn" id="reg-submit-btn" onclick="submitReg()">Register Now</button>
+      <div id="reg-submit-err" style="font-size:13px;color:var(--red);text-align:center;margin-top:10px;display:none;"></div>
+    </div>
+
+    <!-- Success state -->
+    <div id="reg-success-card" class="reg-form-card reg-success" style="display:none;">
+      <div class="reg-success-icon">🎉</div>
+      <h2>You're registered!</h2>
+      <p id="reg-success-msg">Your registration has been received.<br/>
+        Once you complete payment and the admin approves your spot, you'll be added to the tournament.</p>
+      <a id="reg-pay-link" class="reg-pay-btn" href="#" target="_blank" rel="noopener" style="display:none;">
+        Complete Payment →
+      </a>
+      <p class="reg-no-payment" id="reg-no-pay-msg" style="display:none;">
+        The admin will be in touch about payment details.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./register.js?v=1"></script>
+</body>
+</html>
